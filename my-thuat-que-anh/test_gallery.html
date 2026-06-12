@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư viện hình ảnh thực tế</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 40px;
+      background-color: #FAF7F3;
+      color: #2B2927;
+    }
+    h1 {
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #E7DED5;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .img-container {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #fafafa;
+      margin-bottom: 12px;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .name {
+      font-weight: 600;
+      font-size: 14px;
+      word-break: break-all;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .info {
+      font-size: 12px;
+      color: #6F6A64;
+    }
+  </style>
+</head>
+<body>
+  <h1>Danh sách hình ảnh trong thư mục /image</h1>
+  <div class="grid" id="gallery"></div>
+
+  <script>
+    const images = [
+      '1-9275.jpg', '23f198-4819-01-2477.png', '4325272991221204482182263912091684457623464879n-7812.jpg',
+      '65ce1ab46d3dfaddb40507f64771f7d1-1534.jpg', '6aa43bafccb1ac7b26735708dd281727-6186.jpg',
+      '7e760be52c7bb74a1e590dfbf7c19847-1097.jpg', 'screenshot-2024-07-10-223642-3284-1147-9811-3066-4790.png',
+      'vttt5-5877.jpg', 'z583276690624283e7403c0862ce10a3f318437eb84800-3721.jpg',
+      'z5903123215554b164a6c23dc1b5b34e7c1860e095ac3b-9997.jpg', 'z5969532052348db8a4ab56101fff6408346c53ee8d913-6624.jpg',
+      'z60331158294976c0678a805a000072db7f0954248d27f-9930.jpg', 'z613069441053299c1a4769d3ce8438e3b94b6b1a9d945-8471.jpg',
+      'z63916509804958b96d44ff0c12bb61915d612b2e08144-3064.jpg'
+    ];
+
+    const gallery = document.getElementById('gallery');
+    images.forEach(img => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      
+      const container = document.createElement('div');
+      container.className = 'img-container';
+      
+      const imageEl = document.createElement('img');
+      imageEl.src = 'image/' + img;
+      imageEl.alt = img;
+      
+      container.appendChild(imageEl);
+      
+      const name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = img;
+      
+      const info = document.createElement('div');
+      info.className = 'info';
+      
+      // We will let the browser load the image size dynamically
+      imageEl.onload = () => {
+        info.textContent = `${imageEl.naturalWidth} x ${imageEl.naturalHeight}`;
+      };
+      
+      card.appendChild(container);
+      card.appendChild(name);
+      card.appendChild(info);
+      gallery.appendChild(card);
+    });
+  </script>
+</body>
+</html>
